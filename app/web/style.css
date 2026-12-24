@@ -1,0 +1,523 @@
+/* DILMUSS oyna - kiosk screen.
+   Built from the brand's own materials rather than invented ones: the real wordmark, the shop
+   site's typeface (Instrument Sans), the logo pink (#d86487) and the wine studio wall of the
+   shop's banners. The wall stays dark on purpose: a customer's photo looks its best against a
+   dark surround. The arched mirror is the one bold element; the pink fill is spent only on
+   the main action of each screen. */
+
+@font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap; src: url("fonts/InstrumentSans-400.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 500; font-display: swap; src: url("fonts/InstrumentSans-500.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 600; font-display: swap; src: url("fonts/InstrumentSans-600.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 700; font-display: swap; src: url("fonts/InstrumentSans-700.woff2") format("woff2"); }
+
+:root {
+  --backdrop: #1d060c; /* the studio wall in shadow */
+  --wall: #4d1526; /* the same wall where the light falls */
+  --pink: #d86487; /* the logo pink */
+  --pink-pressed: #c2507a;
+  --pink-ink: #b8365f; /* pink dark enough for small text on white */
+  --pink-wash: #fde7ee;
+  --blush: #f7c8d8; /* pink that reads on the wall: small accents */
+  --paper: #ffffff;
+  --ink: #0b0b0b; /* the shop site's black */
+  --ink-soft: #6b6b6b;
+  --text: #fff6f9;
+  --quiet: #d9b5c1; /* secondary text on the wall */
+  --veil: rgba(255, 255, 255, 0.1); /* quiet fills on the wall: switches, a disabled button */
+
+  --font: "Instrument Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+
+  --bar-h: 4.75rem;
+  --pad: clamp(1rem, 2.4vw, 2.25rem);
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+/* Everything is sized in rem, and the rem follows the screen: 16px on a 1366x768 laptop,
+   about 22px on a full-HD kiosk screen in either orientation. */
+html { font-size: clamp(14px, calc((100vw + 100vh) / 133), 30px); }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-rows: var(--bar-h) 1fr;
+  background:
+    linear-gradient(112deg, transparent 20%, rgba(255, 205, 222, 0.05) 34% 40%, transparent 56%),
+    radial-gradient(95% 75% at 15% 5%, var(--wall) 0%, transparent 62%),
+    var(--backdrop);
+  color: var(--text);
+  font: 400 1.125rem/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+h1, h2, p, ol, figure { margin: 0; }
+
+/* ---------- top bar ---------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--pad);
+}
+
+.brand { display: block; width: auto; height: 2rem; }
+
+/* ---------- layout ---------- */
+
+.stage {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.82fr) 1.18fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: 0 var(--pad) var(--pad);
+}
+
+.mirror-side {
+  min-height: 0;
+  container-type: size; /* the mirror sizes itself from this box, see .mirror-wrap */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.panel {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.view {
+  display: none;
+  width: 100%;
+  max-height: 100%;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+body[data-screen="welcome"] .view[data-view="welcome"],
+body[data-screen="choose"] .view[data-view="choose"],
+body[data-screen="countdown"] .view[data-view="countdown"],
+body[data-screen="confirm"] .view[data-view="confirm"],
+body[data-screen="working"] .view[data-view="working"],
+body[data-screen="result"] .view[data-view="result"],
+body[data-screen="problem"] .view[data-view="problem"] {
+  display: flex;
+}
+
+.view[data-view="welcome"] { gap: 2rem; }
+.view[data-view="choose"] { height: 100%; }
+
+/* ---------- the mirror ---------- */
+
+/* As tall as the space allows (room is always kept for the compare switch below it),
+   but never wider than the column: 150cqw is the height at which a 2:3 box fills the width. */
+.mirror-wrap {
+  position: relative;
+  flex: none;
+  height: min(100cqh - 4.5rem, 150cqw);
+  aspect-ratio: 2 / 3;
+}
+
+.mirror {
+  position: absolute;
+  inset: 0.6rem;
+  overflow: hidden;
+  border-radius: 50% 50% 0.75rem 0.75rem / 33.333% 33.333% 0.75rem 0.75rem;
+  background: linear-gradient(160deg, #6a2238 0%, #431322 45%, #230810 100%);
+}
+
+.mirror video,
+.mirror img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.mirror video { transform: scaleX(-1); } /* behave like a mirror */
+
+/* An uploaded full-length photo that is narrower than the mirror: show all of it, feet included. */
+.mirror[data-fit="whole"] img { object-fit: contain; }
+
+/* The new look arrives: the one staged moment of the whole flow. */
+#look:not([hidden]) { animation: reveal 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes reveal {
+  from { opacity: 0; transform: scale(1.03); }
+}
+
+/* The shop window: while nobody uses the kiosk, the mirror shows the garments one by one. */
+.showcase {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.showcase-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24% 9% 6%; /* the top padding keeps the garment clear of the arch */
+  background: var(--paper);
+  text-align: center;
+  animation: slide-in 0.8s ease both;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; }
+}
+
+.showcase-slide img {
+  position: static;
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+
+.showcase-slide .garment-text { padding: 1rem 0 0; }
+.showcase-slide .garment-name { font-size: 1.25rem; }
+.showcase-slide .garment-code { display: none; }
+.showcase-slide .price-old { justify-content: center; font-size: 1rem; }
+.showcase-slide .price { font-size: 2rem; }
+
+/* Shown over the live camera when a dress is picked: step back until your feet clear the line. */
+.mirror-guide {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.1rem 1rem 0.9rem;
+  border-top: 0.16rem dashed var(--blush);
+  background: rgba(29, 6, 12, 0.72);
+  color: var(--paper);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+
+body[data-screen="working"] .mirror img { filter: brightness(0.5) saturate(0.8); }
+
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Stroke widths are in viewBox units (the frame is 200 wide), so they scale with the mirror. */
+.frame path { fill: none; }
+
+.frame-track { stroke: rgba(255, 255, 255, 0.26); stroke-width: 0.8; }
+
+.frame-fill {
+  stroke: var(--pink);
+  stroke-width: 2.6;
+  stroke-dasharray: 100 200; /* the long gap keeps a stray tick off the far end at 0% */
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.5s linear;
+}
+
+/* Drawn as an outline, so the customer still sees how she stands while the count runs. */
+.count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 clamp(6rem, 24vh, 15rem)/1 var(--font);
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 0.045em var(--paper);
+  filter: drop-shadow(0 0.1rem 0.6rem rgba(29, 6, 12, 0.65));
+}
+
+.mirror-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 22% 12% 8%;
+  text-align: center;
+}
+
+/* Two-way switches: which picture the mirror shows, and tops or dresses in the catalogue.
+   The chosen side is white, not pink: pink is kept for the button that moves things on. */
+.compare,
+.tabs {
+  display: flex;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: var(--veil);
+}
+
+/* Hidden but still taking its place, so the mirror does not jump when it appears. */
+.compare[hidden] { display: flex !important; visibility: hidden; }
+
+.tabs { flex: none; }
+
+/* Question and garment-type switch share a line where there is room (the wide text column of
+   a portrait kiosk), and stack where there is not - the rail below needs the height. */
+.choose-head {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.compare button,
+.tabs button {
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: 600 1.05rem/1 var(--font);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.compare button[aria-pressed="true"],
+.tabs button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+
+/* ---------- type ---------- */
+
+h1 {
+  font: 700 clamp(2.9rem, 7.5vmin, 5rem)/0.98 var(--font);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h2 {
+  font: 700 clamp(1.9rem, 4.2vmin, 2.6rem)/1.05 var(--font);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.lead { max-width: 34ch; font-size: 1.25rem; line-height: 1.45; color: var(--text); }
+
+.fine { max-width: 46ch; font-size: 1rem; color: var(--quiet); }
+
+/* The three steps really are a sequence, so they carry numbers. */
+.steps {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  align-items: baseline;
+  align-content: start; /* side by side (portrait), a short step starts level with a long one */
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  font: 700 1.5rem/1 var(--font);
+  color: var(--blush);
+}
+
+.percent {
+  font: 700 clamp(3.2rem, 9vmin, 5.5rem)/1 var(--font);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- buttons ---------- */
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.25rem;
+  padding: 0 2.1rem;
+  border: 2px solid transparent;
+  border-radius: 0.85rem;
+  font: 700 1.35rem/1 var(--font);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-main { background: var(--pink); color: var(--paper); }
+.btn-main:active { background: var(--pink-pressed); }
+.btn-main:disabled { background: var(--veil); color: rgba(255, 246, 249, 0.5); cursor: default; transform: none; }
+
+.btn-second { border-color: rgba(255, 255, 255, 0.5); background: transparent; color: var(--text); }
+
+.btn-quiet {
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 600 1.05rem/1 var(--font);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+
+/* ---------- garment rail ---------- */
+
+.rail {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  align-content: start;
+  gap: 1rem;
+  padding: 0.4rem;
+  margin: -0.4rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+}
+
+.garment {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  outline: 0 solid var(--pink);
+  transition: outline-width 0.12s ease, transform 0.12s ease;
+}
+
+.garment:active { transform: scale(0.98); }
+.garment[aria-pressed="true"] { outline-width: 0.35rem; }
+
+.garment img {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  object-fit: contain;
+  padding: 0.6rem 0.6rem 0;
+}
+
+.garment-text { padding: 0.5rem 0.9rem 0.9rem; }
+
+.garment-name { font-size: 1.02rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+.garment-code { font-size: 0.8rem; font-weight: 500; color: var(--ink-soft); }
+
+.price-old {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* How much is off: worked out from the two prices, so it is the same fact said shorter. */
+.off {
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.35rem;
+  background: var(--pink-wash);
+  color: var(--pink-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.price { font: 700 1.45rem/1.1 var(--font); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.price small { font: 600 0.85rem/1 var(--font); letter-spacing: 0; }
+
+/* ---------- picked garment (working / result) ---------- */
+
+.picked {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  max-width: 32rem;
+  text-align: left;
+}
+
+.picked img {
+  flex: none;
+  width: 6.5rem;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 0.4rem;
+  border-radius: 0.9rem;
+  background: var(--paper);
+}
+
+.picked .garment-text { padding: 0; }
+.picked .garment-name { font: 700 1.5rem/1.1 var(--font); letter-spacing: -0.02em; }
+.picked .garment-code { margin-top: 0.2rem; color: var(--quiet); }
+.picked .price-old { color: var(--quiet); }
+.picked .price { color: var(--text); }
+
+.picked-large { max-width: 38rem; }
+.picked-large img { width: 9rem; }
+.picked-large .garment-name { font-size: clamp(1.9rem, 4.6vmin, 2.9rem); }
+.picked-large .price-old { font-size: 1.05rem; }
+.picked-large .price { font-size: 2.4rem; }
+
+/* ---------- portrait kiosk screen ---------- */
+
+@media (orientation: portrait) {
+  /* Mirror on top, text below. The mirror has two sizes and no more: a smaller one beside
+     the catalogue, which needs 40% of the screen to show a whole row of cards, and a larger
+     one on every other screen, where the mirror is what the customer came to look at. The
+     text row is a fixed share of the screen, so the mirror does not move between taking the
+     photo and seeing the result; it grows only when a small window needs it. */
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(30dvh, auto);
+    gap: 1.25rem;
+  }
+
+  body[data-screen="choose"] .stage { grid-template-rows: minmax(0, 1fr) minmax(40dvh, auto); }
+
+  /* The mirror stands on the centre line, so the short screens below it line up with it.
+     The catalogue is the exception: it uses the full width. */
+  .view:not([data-view="choose"]) { align-items: center; text-align: center; }
+  .view:not([data-view="choose"]) .actions { justify-content: center; }
+  .view[data-view="choose"] { height: 40dvh; gap: 1rem; } /* tighter: the rail must show a whole row of cards */
+
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .steps li { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

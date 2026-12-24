@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DILMUSS oyna</title>
+  <link rel="icon" href="brand/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="welcome">
+
+  <header class="bar">
+    <img class="brand" src="brand/dilmuss-logo-white.svg" alt="DILMUSS" width="180" height="33">
+    <button type="button" class="btn-quiet" id="end" hidden>Tugatish</button>
+  </header>
+
+  <main class="stage">
+
+    <section class="mirror-side" aria-label="Oyna">
+      <div class="mirror-wrap">
+        <div class="mirror" id="mirror">
+          <div class="showcase" id="showcase" hidden></div>
+          <video id="cam" playsinline muted hidden></video>
+          <img id="shot" alt="Siz tushgan surat" hidden>
+          <img id="look" alt="Tanlangan kiyimdagi ko‘rinishingiz" hidden>
+          <p class="mirror-guide" id="guide" hidden>Oyoqlaringiz shu chiziqdan yuqorida ko‘rinsin</p>
+          <p class="count" id="count" aria-live="assertive" hidden></p>
+          <div class="mirror-note" id="camera-off" hidden>
+            <p id="camera-why">Kamera ulanmadi. Sahifani yangilab ko‘ring yoki tayyor suratni yuklang.</p>
+            <label class="btn btn-second">
+              Surat yuklash
+              <input type="file" id="upload" accept="image/*" hidden>
+            </label>
+          </div>
+        </div>
+        <svg class="frame" viewBox="0 0 200 300" aria-hidden="true">
+          <path class="frame-track" d="M3 297 L3 100 A97 97 0 0 1 197 100 L197 297" />
+          <path class="frame-fill" id="frame-fill" pathLength="100" d="M3 297 L3 100 A97 97 0 0 1 197 100 L197 297" />
+        </svg>
+      </div>
+
+      <div class="compare" id="compare" role="group" aria-label="Qaysi surat ko‘rsatilsin" hidden>
+        <button type="button" id="see-look" aria-pressed="true">Yangi kiyimda</button>
+        <button type="button" id="see-shot" aria-pressed="false">O‘z kiyimimda</button>
+      </div>
+    </section>
+
+    <section class="panel">
+
+      <div class="view" data-view="welcome">
+        <h1>Kiymasdan kiyib ko‘ring</h1>
+        <ol class="steps">
+          <li>Kiyimni tanlang</li>
+          <li>Oyna oldida suratga tushing</li>
+          <li>Yarim daqiqada o‘zingizni shu kiyimda ko‘ring</li>
+        </ol>
+        <div class="actions">
+          <button type="button" class="btn btn-main" id="start" disabled>Tayyorlanmoqda…</button>
+        </div>
+        <p class="fine" id="welcome-note">Suratingiz saqlanmaydi: seans tugashi bilan o‘chiriladi.</p>
+      </div>
+
+      <div class="view" data-view="choose">
+        <div class="choose-head">
+          <h2>Qaysi kiyimni ko‘ramiz?</h2>
+          <div class="tabs" id="tabs" role="group" aria-label="Kiyim turi" hidden>
+            <button type="button" data-group="top" aria-pressed="true">Ust kiyimlar</button>
+            <button type="button" data-group="dress" aria-pressed="false">Ko‘ylaklar</button>
+          </div>
+        </div>
+        <div class="rail" id="rail"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-main" id="go" disabled>Suratga tushish</button>
+          <button type="button" class="btn btn-second" id="reshoot" hidden>Yangi surat olish</button>
+        </div>
+      </div>
+
+      <div class="view" data-view="countdown">
+        <h2>Oynaga qarang</h2>
+        <p class="lead" id="pose-lead">To‘g‘ri turing va qo‘llaringizni yon tomonga biroz oching. Yelkangiz va qo‘llaringiz to‘liq ko‘rinsin.</p>
+      </div>
+
+      <div class="view" data-view="confirm">
+        <h2>Surat yaxshi chiqdimi?</h2>
+        <p class="lead" id="check-lead">Yelkangiz va qo‘llaringiz to‘liq ko‘rinib tursa, kiyim aniqroq tushadi.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-main" id="use-shot">Shu surat bo‘lsin</button>
+          <button type="button" class="btn btn-second" id="retake">Qayta olish</button>
+        </div>
+      </div>
+
+      <div class="view" data-view="working">
+        <h2>Kiydiryapmiz</h2>
+        <p class="lead">Yarim daqiqacha kuting. Oyna hoshiyasi to‘lganda natija tayyor bo‘ladi.</p>
+        <p class="percent" id="percent" aria-live="polite">0%</p>
+        <div class="picked" id="picked-working"></div>
+      </div>
+
+      <div class="view" data-view="result">
+        <div class="picked picked-large" id="picked-result"></div>
+        <p class="fine" id="result-note">Bu taxminiy ko‘rinish. O‘lcham va mato haqida sotuvchidan so‘rang.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-main" id="another">Boshqa kiyim</button>
+          <button type="button" class="btn btn-second" id="reshoot-result">Yangi surat olish</button>
+        </div>
+      </div>
+
+      <div class="view" data-view="problem">
+        <h2>Surat chiqmadi</h2>
+        <p class="lead" id="problem-text">Kamera oldida to‘liq ko‘rinib turing va qayta urinib ko‘ring.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-main" id="try-again">Qayta urinish</button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

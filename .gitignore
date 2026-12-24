@@ -1,0 +1,28 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Model files (downloaded separately, about 21 GB) and the model's own code (cloned separately)
+weights/
+fashn-vton-1.5/
+katalog/flux_prompts.pt
+
+# Secrets and this computer's own settings - never publish
+bot_token.txt
+bot_sozlamalar.json
+
+# Photos of people and try-on results - never publish
+odamlar/
+natijalar/
+natijalar_flux/
+outputs/
+
+# Raw shop banners and the garment cut-outs made from them (the finished ones are in katalog/images)
+kiyimlar/
+tayyor/
+
+# Editor and assistant settings of this computer
+.claude/
+.vscode/
+.idea/

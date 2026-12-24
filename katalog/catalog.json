@@ -1,0 +1,140 @@
+[
+  {
+    "id": 2,
+    "name": "Charm pidjak tugmali",
+    "code": "BLZ-52153",
+    "old_price": 425000,
+    "price": 145000,
+    "enabled": true,
+    "category": "tops",
+    "image": "g02_charm_pidjak.png"
+  },
+  {
+    "id": 10,
+    "name": "Kofta",
+    "code": "AU26-89543",
+    "old_price": 195000,
+    "price": 115000,
+    "enabled": true,
+    "category": "tops",
+    "image": "g10_kofta_yashil.png"
+  },
+  {
+    "id": 16,
+    "name": "Kurtka ZARA",
+    "code": "AW26-60007",
+    "old_price": 335000,
+    "price": 245000,
+    "enabled": true,
+    "category": "tops",
+    "image": "g16_kurtka_oq.png"
+  },
+  {
+    "id": 11,
+    "name": "Klassik palto",
+    "code": "AW26-10800-990",
+    "old_price": 445000,
+    "price": 299000,
+    "enabled": true,
+    "category": "tops",
+    "image": "g11_palto_jigarrang.png"
+  },
+  {
+    "id": 15,
+    "name": "Klassik palto",
+    "code": "AW26-72226-990-ST",
+    "old_price": null,
+    "price": 235000,
+    "enabled": true,
+    "category": "tops",
+    "image": "g15_palto_bej.png"
+  },
+  {
+    "id": 1,
+    "name": "Kardigan",
+    "code": "AU26-60782",
+    "old_price": 165000,
+    "price": 99000,
+    "enabled": false,
+    "category": "tops",
+    "image": "g01_kardigan_jigarrang.png"
+  },
+  {
+    "id": 3,
+    "name": "Kofta marvarid",
+    "code": "AW26-15662",
+    "old_price": 185000,
+    "price": 99000,
+    "enabled": false,
+    "category": "tops",
+    "image": "g03_kofta_marvarid.png"
+  },
+  {
+    "id": 7,
+    "name": "Kardigan",
+    "code": "AW26-49961",
+    "old_price": 265000,
+    "price": 199000,
+    "enabled": false,
+    "category": "tops",
+    "image": "g07_kardigan_kulrang_uzun.png"
+  },
+  {
+    "id": 13,
+    "name": "Klassik palto",
+    "code": "AW26-43593-990-ST",
+    "old_price": null,
+    "price": 299000,
+    "enabled": false,
+    "category": "tops",
+    "image": "g13_palto_kulrang_moyna.png"
+  },
+  {
+    "id": 4,
+    "name": "Koʻylak plashovka zamokligi",
+    "code": "AU26-39723",
+    "old_price": 415000,
+    "price": 175000,
+    "enabled": true,
+    "model": "flux",
+    "prompt": "The woman in image 1 is wearing the long zip-front dress from image 2. The dress is ankle-length and covers her legs completely, exactly as in image 2: same fabric, cut and details. Below the hem only her ankles and shoes show. The dress colour is deep red #7e2221, the same shade as in image 2, not brown. Keep her face, hair, pose, hands, body shape and the background exactly as in image 1.",
+    "category": "one-pieces",
+    "image": "g04_koylak_qizil_zamokli.png"
+  },
+  {
+    "id": 6,
+    "name": "Koʻylak vetrovka koja",
+    "code": "AU26-13686",
+    "old_price": 495000,
+    "price": 245000,
+    "enabled": true,
+    "model": "flux",
+    "prompt": "The woman in image 1 is wearing the outfit: a long grey dress with a cropped black leather jacket over it, from image 2. The dress is ankle-length and covers her legs completely, exactly as in image 2: same fabric, cut and details. Below the hem only her ankles and shoes show. The dress colour is mid grey #8f8f8d and the jacket is black. Keep her face, hair, pose, hands, body shape and the background exactly as in image 1.",
+    "category": "one-pieces",
+    "image": "g06_koylak_vetrovka_koja.png"
+  },
+  {
+    "id": 8,
+    "name": "Koʻylak vetrovka gul",
+    "code": "AU26-99657",
+    "old_price": 495000,
+    "price": 245000,
+    "enabled": true,
+    "model": "flux",
+    "prompt": "The woman in image 1 is wearing the outfit: a long dark dress with a cropped blue floral jacket over it, from image 2. The dress is ankle-length and covers her legs completely, exactly as in image 2: same fabric, cut and details. Below the hem only her ankles and shoes show. The dress colour is charcoal #38373c and the jacket keeps the blue floral pattern of image 2. Keep her face, hair, pose, hands, body shape and the background exactly as in image 1.",
+    "category": "one-pieces",
+    "image": "g08_koylak_vetrovka_gul.png"
+  },
+  {
+    "id": 12,
+    "name": "Koʻylak nimchali",
+    "code": "AU26-14053",
+    "old_price": 415000,
+    "price": 245000,
+    "enabled": true,
+    "model": "flux",
+    "prompt": "The woman in image 1 is wearing the long dress: dark brown with long sleeves and a taupe zip-front vest panel on the chest, from image 2. The dress is ankle-length and covers her legs completely, exactly as in image 2: same fabric, cut and details. Below the hem only her ankles and shoes show. The dress colour is dark brown #4d3a33 and the chest panel is taupe #a08173. Keep her face, hair, pose, hands, body shape and the background exactly as in image 1.",
+    "category": "one-pieces",
+    "image": "g12_koylak_nimchali.png"
+  }
+]

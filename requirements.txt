@@ -1,0 +1,10 @@
+# What the kiosk and the bot need on top of PyTorch and the fashn-vton package
+# (install those two first - see README.md). Versions are the ones this was tested with.
+diffusers==0.43.0
+transformers==5.27.1
+accelerate==1.16.0
+fastapi==0.168.4
+uvicorn==0.58.0
+python-multipart==0.0.37
+requests==2.34.2
+rembg==2.0.97
