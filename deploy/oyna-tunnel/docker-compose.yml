@@ -1,0 +1,29 @@
+# DILMUSS oyna - kiymasdan kiyib ko'rish (oyna.dilmuss.uz).
+#
+# Dasturning o'zi bu serverda EMAS: u ofisdagi videokartali kompyuterda ishlaydi. O'sha
+# kompyuter shu konteynerga SSH orqali (2222-port) ulanib turadi va konteynerning 8100-portini
+# o'zidagi kioskka bog'laydi. Caddy oyna.dilmuss.uz ni oyna-tunnel:8100 ga uzatadi.
+#
+# Serverda: /opt/oyna
+#   docker compose up -d --build
+#
+# keys/ papkasi: konteynerning o'z kaliti va ofis kompyuterining ochiq kaliti (authorized_keys).
+# Olib tashlash: docker compose down, keyin Caddyfile dagi oyna.dilmuss.uz blokini o'chirib reload.
+
+services:
+  oyna-tunnel:
+    build: .
+    image: oyna-tunnel
+    container_name: oyna-tunnel
+    restart: unless-stopped
+    ports:
+      - "2222:2222"
+    volumes:
+      - ./keys:/keys
+    networks:
+      - proxy
+    mem_limit: 64m
+
+networks:
+  proxy:
+    external: true

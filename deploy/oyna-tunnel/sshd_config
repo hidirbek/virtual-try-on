@@ -1,0 +1,30 @@
+# SSH daemon of the oyna-tunnel container: a door with one purpose.
+Port 2222
+HostKey /keys/ssh_host_ed25519_key
+
+# Who may come in: the "tunnel" account, with the office computer's key only.
+AllowUsers tunnel
+PermitRootLogin no
+PubkeyAuthentication yes
+AuthorizedKeysFile /keys/authorized_keys
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+MaxAuthTries 3
+LoginGraceTime 20
+
+# What it may do: listen on port 8100 of this container, nothing else.
+AllowTcpForwarding remote
+GatewayPorts yes
+PermitListen 8100
+PermitOpen none
+PermitTTY no
+PermitTunnel no
+X11Forwarding no
+AllowAgentForwarding no
+ForceCommand /bin/false
+MaxSessions 2
+
+# Notice within a minute when the office computer disappears, so that port 8100 is free
+# again when it comes back.
+ClientAliveInterval 20
+ClientAliveCountMax 3

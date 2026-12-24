@@ -71,6 +71,32 @@ Bot sozlamalari `bot_sozlamalar.json` da (birinchi ishga tushganda oʻzi yaratil
 }
 ```
 
+## Tashqi manzil (boshqa doʻkonlardagi ekranlar uchun)
+
+Kiosk odatda faqat oʻzi turgan kompyuterda ochiladi. Boshqa binodagi ekranlar unga
+`https://oyna.dilmuss.uz` orqali kiradi:
+
+```
+doʻkon ekrani → oyna.dilmuss.uz (Caddy, HTTPS) → oyna-tunnel konteyneri → SSH → ofis kompyuteri
+```
+
+- Ofis kompyuteri serverga oʻzi ulanib turadi; routerda port ochilmaydi, doimiy IP kerak emas.
+- Tashqaridan kirgan har bir qurilma bir marta **kirish kalitini** kiritadi (`oyna_kalit.txt`,
+  birinchi ishga tushganda oʻzi yaratiladi) va bir yil eslab qoladi. Faylni oʻchirib, dasturni
+  qayta ochsangiz, yangi kalit yaratiladi va barcha qurilmalar qaytadan soʻraladi.
+- Shu kompyuterning oʻz ekrani va Telegram bot kalitsiz ishlayveradi.
+- Kompyuter oʻchiq boʻlsa, manzilda "Oyna hozir ishlamayapti" sahifasi chiqadi.
+
+Server tomoni `deploy/oyna-tunnel/` da (konteyner va Caddy bloki). Kompyuter tomoniga ikkita
+narsa kerak, ikkalasi ham gitda yoʻq:
+
+- `oyna_ulanish.json` — server manzili va portlar (namunasi `app/door.py` boshida);
+- SSH kaliti va serverning ochiq kaliti (`~/.ssh/dilmuss_oyna_tunnel`,
+  `~/.ssh/dilmuss_oyna_known_hosts`). Kalitning ochiq qismi serverdagi
+  `/opt/oyna/keys/authorized_keys` da turadi va faqat bitta portni ochishga yaraydi.
+
+`oyna_ulanish.json` boʻlmasa, dastur avvalgidek faqat shu kompyuterda ishlaydi.
+
 ## Katalog
 
 Kiyimlar roʻyxati `katalog/catalog.json` da, suratlari `katalog/images/` da. Yangi koʻylak
@@ -97,6 +123,9 @@ Ikkalasi ham ishlab turgan kioskka ulanadi va videokartada haqiqiy surat chiqara
 
 # Kiosk: soxta kamerali Edge
 node app\tests\camera_flow_test.mjs <msedge.exe> <profil papkasi> <cam.mjpeg> <natija papkasi>
+
+# Tashqi manzil: kalit tekshiruvi va oyna.dilmuss.uz orqali bitta haqiqiy surat
+.venv\Scripts\python.exe -I -X utf8 app\tests\door_test.py <odam surati> <natija papkasi>
 ```
 
 ## Bilib qoʻyish kerak

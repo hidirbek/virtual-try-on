@@ -8,6 +8,17 @@
 // whole figure, so picking one asks for a new, full-length photo (with a longer countdown,
 // because the customer has to step back from the screen first).
 
+// A shop screen that reaches the kiosk through its public address has typed the access key
+// once. If the key has been changed since, every request comes back "401": go to the page
+// that asks for it instead of showing a broken kiosk. (On the kiosk's own computer this
+// never happens.)
+const plainFetch = window.fetch.bind(window);
+window.fetch = async (...args) => {
+  const answer = await plainFetch(...args);
+  if (answer.status === 401) location.replace("/kirish");
+  return answer;
+};
+
 const IDLE_MS = 90_000; // an untouched kiosk ends the session by itself
 const SHOWCASE_MS = 3500; // how long each garment stays in the mirror on the welcome screen
 const PHOTO_MAX_HEIGHT = 1296;

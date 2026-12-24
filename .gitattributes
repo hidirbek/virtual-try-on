@@ -1,4 +1,6 @@
 # Windows launchers need Windows line endings wherever the project is checked out
 *.bat text eol=crlf
+# ...and what is copied to the Linux server needs Unix ones
+deploy/** text eol=lf
 *.png binary
 *.woff2 binary

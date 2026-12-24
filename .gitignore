@@ -11,6 +11,8 @@ katalog/flux_prompts.pt
 # Secrets and this computer's own settings - never publish
 bot_token.txt
 bot_sozlamalar.json
+oyna_kalit.txt
+oyna_ulanish.json
 
 # Photos of people and try-on results - never publish
 odamlar/

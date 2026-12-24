@@ -19,6 +19,10 @@ Usage:
 
 Settings (environment variables):
     TRYON_STEPS   sampling steps per image for tops, default 20 (more = slower, cleaner)
+
+Optional files next to the project (neither is in git):
+    bot_token.txt        the Telegram bot starts too (app/bot.py)
+    oyna_ulanish.json    the kiosk also gets a public address, behind an access key (app/door.py)
 """
 
 import argparse
@@ -53,6 +57,8 @@ FLUX_COMPACT = FLUX_DIR / "transformer_fp8.safetensors"  # both written by prepa
 FLUX_PROMPTS = CATALOG_DIR / "flux_prompts.pt"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I does not look next to the script
+
+import door  # noqa: E402 - the optional public address and its access key
 
 STEPS = int(os.environ.get("TRYON_STEPS", "20"))
 
@@ -317,6 +323,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="DILMUSS try-on kiosk", lifespan=lifespan, docs_url=None, redoc_url=None)
+app.add_middleware(door.Door)  # asks for the access key, but only on the port the internet reaches
 
 
 @app.get("/api/status")
@@ -329,6 +336,7 @@ def api_status() -> dict:
         "on_card": models.on_card,
         "waiting": len(waiting_jobs()),
         "bot": bot_state["name"],
+        "door": door.status(),
     }
 
 
@@ -507,7 +515,18 @@ def main() -> None:
     print(f"Kiosk: {url}", flush=True)
     print("Model yuklanmoqda, 15 soniyacha kuting...", flush=True)
     start_bot(args.port)
-    uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
+
+    # The ordinary port serves this computer only. With oyna_ulanish.json a second port is
+    # opened for the public address; app/door.py guards it with the access key.
+    config = uvicorn.Config(app, host="127.0.0.1", port=args.port, log_level="warning")
+    listeners = [config.bind_socket()]
+    public = door.settings()
+    if public:
+        try:
+            listeners.append(door.open_door(public, say=lambda line: print(line, flush=True)))
+        except OSError as exc:
+            print(f"Tashqi manzil ochilmadi ({exc}). Kiosk faqat shu kompyuterda ishlaydi.", flush=True)
+    uvicorn.Server(config).run(sockets=listeners)
 
 
 if __name__ == "__main__":
